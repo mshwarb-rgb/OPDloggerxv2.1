@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OPD LoggerX v16</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <h1>OPD LoggerX <span class="muted">v16</span></h1>
+        <div class="subline" id="headerDoctor">Doctor: Not set</div>
+      </div>
+      <button id="openSettingsBtn" class="icon-btn" title="Settings">⚙</button>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="newCaseTab">New Case</button>
+      <button class="tab-btn" data-tab="todayTab">Today Summary</button>
+      <button class="tab-btn" data-tab="recordsTab">Records / Export</button>
+    </nav>
+
+    <main>
+      <section id="newCaseTab" class="tab-panel active">
+        <div class="card compact-card">
+          <label class="section-label">Patient ID</label>
+          <div class="id-display" id="patientIdDisplay">- - -</div>
+          <div class="keypad">
+            <button class="key-btn" data-key="1">1</button>
+            <button class="key-btn" data-key="2">2</button>
+            <button class="key-btn" data-key="3">3</button>
+            <button class="key-btn" data-key="4">4</button>
+            <button class="key-btn" data-key="5">5</button>
+            <button class="key-btn" data-key="6">6</button>
+            <button class="key-btn" data-key="7">7</button>
+            <button class="key-btn" data-key="8">8</button>
+            <button class="key-btn" data-key="9">9</button>
+            <button class="key-btn action" id="clearIdBtn">CLR</button>
+            <button class="key-btn" data-key="0">0</button>
+            <button class="key-btn action" id="backspaceBtn">⌫</button>
+          </div>
+        </div>
+
+        <div class="form-grid two-col">
+          <div class="card compact-card">
+            <label class="section-label">Gender</label>
+            <div class="choice-grid two">
+              <button class="choice-btn gender-btn" data-value="Male">Male</button>
+              <button class="choice-btn gender-btn" data-value="Female">Female</button>
+            </div>
+          </div>
+
+          <div class="card compact-card">
+            <label class="section-label">Age</label>
+            <div class="choice-grid two">
+              <button class="choice-btn age-btn" data-value="<5">&lt;5</button>
+              <button class="choice-btn age-btn" data-value="5-14">5-14</button>
+              <button class="choice-btn age-btn" data-value="15-17">15-17</button>
+              <button class="choice-btn age-btn" data-value="≥18">≥18</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card compact-card">
+          <label class="section-label">Diagnosis <span class="muted">(choose up to 2)</span></label>
+          <div id="diagnosisGrid" class="diagnosis-grid"></div>
+        </div>
+
+        <div id="surgicalSection" class="card compact-card hidden">
+          <label class="section-label">Surgical Status</label>
+          <div class="choice-grid two">
+            <button class="choice-btn ww-btn" data-value="WW">WW</button>
+            <button class="choice-btn ww-btn" data-value="Non-WW">Non-WW</button>
+          </div>
+        </div>
+
+        <div class="card compact-card">
+          <label class="section-label">Disposition</label>
+          <div class="choice-grid two">
+            <button class="choice-btn disposition-btn" data-value="Discharged">Discharged</button>
+            <button class="choice-btn disposition-btn" data-value="Admitted">Admitted</button>
+            <button class="choice-btn disposition-btn" data-value="Referred to ED">Referred to ED</button>
+            <button class="choice-btn disposition-btn" data-value="Referred out">Referred out</button>
+          </div>
+        </div>
+
+        <div class="sticky-actions">
+          <button id="saveNewBtn" class="primary-btn">Save & New</button>
+          <button id="saveStayBtn" class="secondary-btn">Save & Stay</button>
+          <button id="resetBtn" class="ghost-btn">Reset</button>
+        </div>
+      </section>
+
+      <section id="todayTab" class="tab-panel">
+        <div id="todaySummaryRoot"></div>
+      </section>
+
+      <section id="recordsTab" class="tab-panel">
+        <div class="card compact-card">
+          <label class="section-label">Records by Date</label>
+          <div class="search-row">
+            <input id="recordSearchInput" type="text" placeholder="Search patient ID in selected day view" />
+          </div>
+          <div id="recordsRoot"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Settings</h2>
+        <button id="closeSettingsBtn" class="icon-btn">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="field-label">Doctor Name</label>
+        <input id="doctorNameInput" type="text" placeholder="Enter doctor name" />
+
+        <label class="field-label">Clinic / Facility <span class="muted">(optional)</span></label>
+        <input id="clinicNameInput" type="text" placeholder="Enter clinic name" />
+
+        <div class="settings-actions">
+          <button id="saveSettingsBtn" class="primary-btn">Save Settings</button>
+          <button id="backupAllBtn" class="secondary-btn">Backup JSON</button>
+          <label class="file-label secondary-btn">
+            Restore JSON
+            <input id="restoreJsonInput" type="file" accept="application/json" hidden />
+          </label>
+          <button id="clearTodayBtn" class="ghost-btn danger-soft">Clear Today Only</button>
+          <button id="clearAllBtn" class="ghost-btn danger">Clear All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
